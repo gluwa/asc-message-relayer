@@ -23,7 +23,8 @@ When changing anything here, mirror the change in `creditcoin3/common/write-abil
 versa) **in the same rollout window**, and rely on the golden-vector tests to catch drift: both
 repos pin the digests, message IDs, delivery envelopes and SCALE gossip envelopes to identical
 files under `vectors/`. asc-contracts generates the Solidity ones (`npm run vectors`) and
-creditcoin3 the SCALE ones; `tests/vectors.rs` asserts them here and checks the copies byte for byte. If
+creditcoin3 the SCALE ones; `tests/vectors.rs` asserts them here and checks the copies byte for
+byte against the asc-contracts and creditcoin3 revisions pinned in CI. If
 a vector changes on one side only, CI fails on the other side the moment the crates are re-synced
 — do not "fix" a vector mismatch by updating the vector; it means the wire
 format broke.

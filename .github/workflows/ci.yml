@@ -216,6 +216,22 @@ jobs:
         run: |
           echo "::warning title=ABI drift gate skipped::GLUWA_BOT_TOKEN is unavailable (Dependabot run, fork, or the secret is not configured), so asc-contracts could not be checked out and the Solidity<->Rust drift gate will skip. Add that secret to this repository to enforce it."
 
+      # The SCALE gossip vectors are generated in creditcoin3 from the attestors' wire types. Our
+      # copies are checked against our own encoder, so a stale copy would still pass; compare them
+      # with creditcoin3 byte for byte. creditcoin3 is public, so this needs no token and also
+      # runs on Dependabot and fork runs.
+      - name: Check out creditcoin3 (for the SCALE vector drift check)
+        uses: actions/checkout@v7
+        with:
+          repository: gluwa/creditcoin3
+          ref: 68dc7889055267f4c8ba809aa6e27a39eb5f2475 # asc-dev, shared golden vectors (#1647)
+          path: creditcoin3
+          sparse-checkout: common/write-ability/vectors
+          persist-credentials: false
+
+      - name: Point the SCALE vector drift check at creditcoin3
+        run: echo "CREDITCOIN3_DIR=$GITHUB_WORKSPACE/creditcoin3" >> "$GITHUB_ENV"
+
       - name: Run tests
         run: cargo test --workspace --locked
 

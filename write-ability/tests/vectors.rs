@@ -232,7 +232,7 @@ fn solidity_vectors_match_asc_contracts() {
 fn scale_vectors_match_creditcoin3() {
     assert_copies_match(
         "CREDITCOIN3_DIR",
-        false,
+        true,
         "common/write-ability/vectors",
         &SCALE_VECTORS,
     );
